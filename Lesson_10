@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 10: Our Future</title>
+    
+    <style>
+        /* --- Basic Page Styles --- */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: #005a9e; /* A "future" blue */
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        main {
+            padding: 30px;
+        }
+
+        .lesson-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .lesson-section:last-child {
+            border-bottom: none;
+            padding-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #005a9e;
+            border-bottom: 2px solid #005a9e;
+            padding-bottom: 5px;
+            margin-top: 0;
+        }
+
+        /* --- Vocabulary & Citation Styles --- */
+        .vocab {
+            font-weight: bold;
+            color: #d9534f; /* A highlight color */
+        }
+
+        cite {
+            font-style: normal;
+            font-size: 0.8rem;
+            color: #777;
+            margin-left: 4px;
+        }
+
+        /* --- Interactive Quiz Styles --- */
+        .quiz-container {
+            background-color: #fdfdfd;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            border: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .options label:hover {
+            background-color: #f0f0f0;
+        }
+
+        .options label input {
+            margin-right: 10px;
+        }
+
+        .feedback {
+            display: inline-block;
+            margin-left: 10px;
+            font-weight: bold;
+        }
+
+        .feedback.correct {
+            color: green;
+        }
+
+        .feedback.incorrect {
+            color: red;
+        }
+
+        .activity-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-top: 15px;
+        }
+
+        .activity-btn:hover {
+            background-color: #218838;
+        }
+        
+        #quiz-result {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* --- Lesson 2: Preposition Styles --- */
+        .preposition-activity {
+            position: relative;
+            height: 250px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 10px;
+            background: #fcfcfc url('https://i.imgur.com/7bA1WwQ.png') no-repeat center center; /* Simple room background */
+            background-size: contain;
+        }
+        
+        .pen-location {
+            font-size: 2.5rem;
+            position: absolute;
+            cursor: pointer;
+        }
+
+        #pen-on { top: 110px; left: 180px; }
+        #pen-under { top: 200px; left: 180px; }
+        #pen-in { top: 160px; left: 230px; }
+        #pen-behind { top: 100px; left: 380px; }
+        #pen-next-to { top: 160px; left: 580px; }
+        #pen-between { top: 160px; left: 700px; }
+
+        #pen-feedback {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+
+        /* --- Lesson 4: Problem/Solution Styles --- */
+        .problem-card {
+            background-color: #fff8f8;
+            border: 2px solid #d9534f;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #d9534f;
+            margin-bottom: 15px;
+        }
+
+        .solution-options {
+            display: flex;
+            justify-content: space-around;
+            gap: 15px;
+        }
+
+        .solution-card {
+            flex: 1;
+            padding: 20px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .solution-card:hover {
+            border-color: #005a9e;
+            background-color: #f4faff;
+        }
+
+        #solution-feedback {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+        
+        /* --- Lesson 5/6: Flip Card Styles --- */
+        .flip-card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            width: 100%;
+            height: 150px;
+            perspective: 1000px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
+            border-radius: 8px;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            box-sizing: border-box; /* Ensures padding doesn't break layout */
+        }
+
+        .flip-card-front {
+            background-color: #007bff;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .flip-card-back {
+            background-color: #f8f9fa;
+            color: #333;
+            transform: rotateY(180deg);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Chapter 10: Our Future</h1>
+        </header>
+
+        <main>
+            <section class="lesson-section">
+                <h2>Lesson 1: The Classroom of 2050</h2>
+                <p>Let's read about a classroom in the year 2050! [cite_start]<cite>[cite: 1497]</cite></p>
+                <blockquote>
+                    [cite_start]<p>We are in the year 2050. <cite>[cite: 1497]</cite> We have a very <span class="vocab">neat</span> and clean classroom. [cite_start]<cite>[cite: 1497]</cite> There are <span class="vocab">glass</span> walls. [cite_start]<cite>[cite: 1498]</cite> There is a <span class="vocab">glass</span> board. [cite_start]<cite>[cite: 1498]</cite> It is a <span class="vocab">large</span> computer. [cite_start]<cite>[cite: 1498]</cite> We don’t have books. [cite_start]<cite>[cite: 1498]</cite> We don’t write. [cite_start]<cite>[cite: 1499]</cite> We have <span class="vocab">glass</span> tabs. [cite_start]<cite>[cite: 1499]</cite> We type the notes on it. [cite_start]<cite>[cite: 1499]</cite> We learn about <span class="vocab">ancient</span> animals and trees with the tab. [cite_start]<cite>[cite: 1500]</cite> We like to play games on the <span class="vocab">wall</span> computers. [cite_start]<cite>[cite: 1501]</cite></p>
+                </blockquote>
+                
+                <h3>Activity: Future Classroom Quiz</h3>
+                <p>Read the text above and answer the questions.</p>
+
+                <div class="quiz-container" id="quiz-l1">
+                    <div class="question">1. In the year 2050, what is the large board made of? [cite_start]<cite>[cite: 1498]</cite></div>
+                    <div class="options">
+                        <label><input type="radio" name="l1-q1" value="wood"> Wood</label>
+                        [cite_start]<label><input type="radio" name="l1-q1" value="glass"> Glass <cite>[cite: 1498]</cite></label>
+                        <label><input type="radio" name="l1-q1" value="plastic"> Plastic</label>
+                    </div>
+                    <span class="feedback" id="f-l1-q1"></span>
+                    
+                    <div class="question" style="margin-top:20px;">2. What do students use instead of books? [cite_start]<cite>[cite: 1498, 1499]</cite></div>
+                    <div class="options">
+                        <label><input type="radio" name="l1-q2" value="paper"> Paper</label>
+                        <label><input type="radio" name="l1-q2" value="slates"> Slates</label>
+                        [cite_start]<label><input type="radio" name="l1-q2" value="tabs"> Glass tabs <cite>[cite: 1499]</cite></label>
+                    </div>
+                    <span class="feedback" id="f-l1-q2"></span>
+
+                    <button class="activity-btn" onclick="checkQuiz1()">Check Answers</button>
+                    <div id="quiz-result-l1"></div>
+                </div>
+            </section>
+
+            <section class="lesson-section">
+                <h2>Lesson 2: Where is it?</h2>
+                <p>Let's learn words that tell us *where* something is. These are called <span class="vocab">prepositions</span>.</p>
+                [cite_start]<p>Read the song lyrics: <cite>[cite: 1504]</cite></p>
+                <blockquote>
+                    <p>Where is my pen? [cite_start]<cite>[cite: 1504]</cite><br>
+                    Is it <span class="vocab">on</span> the table? [cite_start]<cite>[cite: 1504]</cite> No!<br>
+                    Is it <span class="vocab">under</span> the desk? [cite_start]<cite>[cite: 1504]</cite> No!<br>
+                    Is it <span class="vocab">in</span> the drawer? [cite_start]<cite>[cite: 1505]</cite> No!<br>
+                    Where is it?<br>
+                    It’s <span class="vocab">behind</span> the curtains! [cite_start]<cite>[cite: 1505]</cite></p>
+                    
+                    <p>Where are my shoes? [cite_start]<cite>[cite: 1506]</cite><br>
+                    Are they <span class="vocab">next to</span> the TV? [cite_start]<cite>[cite: 1506]</cite> No!<br>
+                    Are they <span class="vocab">in front of</span> the door? [cite_start]<cite>[cite: 1507]</cite> No!<br>
+                    Are they <span class="vocab">between</span> the sofa and the chair? [cite_start]<cite>[cite: 1508]</cite> No!<br>
+                    Where are they?<br>
+                    They’re <span class="vocab">on</span> your feet! [cite_start]<cite>[cite: 1509]</cite></p>
+                </blockquote>
+                
+                <h3>Activity: Find the Pen!</h3>
+                <p>Click on the <strong>words</strong> in the picture to find the pen. Where is it? (Hint: Read the song!)</p>
+                
+                <div class="preposition-activity">
+                    <span class="pen-location" id="pen-on" onclick="findPen('on')">on</span>
+                    <span class="pen-location" id="pen-under" onclick="findPen('under')">under</span>
+                    <span class="pen-location" id="pen-in" onclick="findPen('in')">in</span>
+                    <span class="pen-location" id="pen-behind" onclick="findPen('behind')">behind</span>
+                    <span class="pen-location" id="pen-next-to" onclick="findPen('next-to')">next to</span>
+                    <span class="pen-location" id="pen-between" onclick="findPen('between')">between</span>
+                </div>
+                <p id="pen-feedback">Click a location to start searching...</p>
+
+            </section>
+
+            <section class="lesson-section">
+                <h2>Lesson 3: The "Zero Waste" Festival</h2>
+                <p>A <span class="vocab">"Zero Waste"</span> festival is an <span class="vocab">eco-friendly</span> event. [cite_start]<cite>[cite: 1513, 1516]</cite> The goal is to "Leave NO waste"! [cite_start]<cite>[cite: 1513]</cite></p>
+                <p>At this festival, you can:</p>
+                <ul>
+                    <li>Go to <span class="vocab">workshops</span> to learn "What is zero waste?" [cite_start]<cite>[cite: 1514]</cite></li>
+                    <li>Watch <span class="vocab">demonstrations</span> on how to make toothpaste at home. [cite_start]<cite>[cite: 1515, 1517]</cite></li>
+                    <li><span class="vocab">Exchange</span> clothes, plants, and stationery. [cite_start]<cite>[cite: 1515]</cite></li>
+                    <li><span class="vocab">Sell</span> homemade food. [cite_start]<cite>[cite: 1515]</cite></li>
+                    <li>Join a Poster <span class="vocab">Competition</span>. [cite_start]<cite>[cite: 1515]</cite></li>
+                    <li>You must bring your own cup, plate, and spoon! [cite_start]<cite>[cite: 1514, 1519]</cite></li>
+                </ul>
+
+                <h3>Activity: Yes or No?</h3>
+                <p>Based on the text, are these statements "Yes" (True) or "No" (False)?</p>
+
+                <div class="quiz-container" id="quiz-l3">
+                    <div class="question">1. The festival is eco-friendly. [cite_start]<cite>[cite: 1516]</cite></div>
+                    <div class="options">
+                        <label><input type="radio" name="l3-q1" value="yes"> Yes</label>
+                        <label><input type="radio" name="l3-q1" value="no"> No</label>
+                    </div>
+                    <span class="feedback" id="f-l3-q1"></span>
+
+                    <div class="question" style="margin-top:20px;">2. You can only exchange plants. [cite_start]<cite>[cite: 1517]</cite></div>
+                    <div class="options">
+                        <label><input type="radio" name="l3-q2" value="yes"> Yes</label>
+                        [cite_start]<label><input type="radio" name="l3-q2" value="no"> No (You can also exchange clothes and stationery <cite>[cite: 1515]</cite>)</label>
+                    </div>
+                    <span class="feedback" id="f-l3-q2"></span>
+
+                    <div class="question" style="margin-top:20px;">3. You can't sell homemade food. [cite_start]<cite>[cite: 1518]</cite></div>
+                    <div class="options">
+                        <label><input type="radio" name="l3-q3" value="yes"> Yes</label>
+                        [cite_start]<label><input type="radio" name="l3-q3" value="no"> No (The text says you can "Sell:- Homemade food" <cite>[cite: 1515]</cite>)</label>
+                    </div>
+                    <span class="feedback" id="f-l3-q3"></span>
+                    
+                    <button class="activity-btn" onclick="checkQuiz3()">Check Answers</button>
+                    <div id="quiz-result-l3"></div>
+                </div>
+            </section>
+            
+            <section class="lesson-section">
+                <h2>Lesson 4: Future Problems & Solutions</h2>
+                <p>In the future, we might face problems like "No Electricity!" [cite_start]<cite>[cite: 1522]</cite> or "No water!" [cite_start]<cite>[cite: 1523]</cite>. We need to find good solutions!</p>
+                
+                <h3>Activity: Find the Solution!</h3>
+                <p>Click on the best solution for each problem.</p>
+                
+                <div class="problem-card">Problem: No Electricity!!! [cite_start]<cite>[cite: 1522]</cite></div>
+                <div class="solution-options">
+                    <div class="solution-card" onclick="checkSolution('l4-1', false)">
+                        <p>Watch more TV.</p>
+                    </div>
+                    <div class="solution-card" onclick="checkSolution('l4-1', true)">
+                        <p>Let's use solar power. [cite_start]<cite>[cite: 1522]</cite></p>
+                    </div>
+                </div>
+                <p id="solution-feedback-l4-1"></p>
+
+                <div class="problem-card" style="margin-top:20px;">Problem: No Water!!! [cite_start]<cite>[cite: 1523]</cite></div>
+                <div class="solution-options">
+                    <div class="solution-card" onclick="checkSolution('l4-2', true)">
+                        <p>We can't wash the car. We can't waste water.</p>
+                    </div>
+                    <div class="solution-card" onclick="checkSolution('l4-2', false)">
+                        <p>Let's water the garden all day.</p>
+                    </div>
+                </div>
+                <p id="solution-feedback-l4-2"></p>
+                
+            </section>
+
+            <section class="lesson-section">
+                <h2>Lesson 5 & 6: Future Words</h2>
+                <p>Here are some new words from the chapter. Hover over (or tap on) the cards to flip them and see the meaning!</p>
+
+                <div class="flip-card-grid">
+                    <div class="flip-card">
+                      <div class="flip-card-inner">
+                        [cite_start]<div class="flip-card-front">bird <cite>[cite: 1526]</cite></div>
+                        <div class="flip-card-back">An animal with feathers that can fly.</div>
+                      </div>
+                    </div>
+                    <div class="flip-card">
+                      <div class="flip-card-inner">
+                        [cite_start]<div class="flip-card-front">nurse <cite>[cite: 1526]</cite></div>
+                        <div class="flip-card-back">A person who helps doctors take care of sick people.</div>
+                      </div>
+                    </div>
+                    <div class="flip-card">
+                      <div class="flip-card-inner">
+                        [cite_start]<div class="flip-card-front">purse <cite>[cite: 1526]</cite></div>
+                        <div class="flip-card-back">A small bag used for carrying money.</div>
+                      </div>
+                    </div>
+                    
+                    <div class="flip-card">
+                      <div class="flip-card-inner">
+                        [cite_start]<div class="flip-card-front">Flying cars <cite>[cite: 1532]</cite></div>
+                        <div class="flip-card-back">Cars that can fly to avoid traffic. [cite_start]<cite>[cite: 1532]</cite></div>
+                      </div>
+                    </div>
+                    <div class="flip-card">
+                      <div class="flip-card-inner">
+                        [cite_start]<div class="flip-card-front">Human robots <cite>[cite: 1532]</cite></div>
+                        <div class="flip-card-back">Machines that look like people and can help in studies. [cite_start]<cite>[cite: 1531, 1532]</cite></div>
+                      </div>
+                    </div>
+                    <div class="flip-card">
+                      <div class="flip-card-inner">
+                        [cite_start]<div class="flip-card-front">Energy droplets <cite>[cite: 1532]</cite></div>
+                        <div class="flip-card-back">A future food that is ready-to-eat. [cite_start]<cite>[cite: 1532]</cite></div>
+                      </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        
+        // --- Lesson 1 Quiz Function ---
+        function checkQuiz1() {
+            let score = 0;
+            const total = 2;
+
+            // Check Question 1
+            const q1Answer = document.querySelector('input[name="l1-q1"]:checked');
+            const f1 = document.getElementById('f-l1-q1');
+            if (q1Answer) {
+                if (q1Answer.value === 'glass') {
+                    score++;
+                    f1.textContent = '✔ Correct!';
+                    f1.className = 'feedback correct';
+                } else {
+                    f1.textContent = '✖ Incorrect. [cite_start]The board is made of glass. [cite: 1498]';
+                    f1.className = 'feedback incorrect';
+                }
+            }
+            
+            // Check Question 2
+            const q2Answer = document.querySelector('input[name="l1-q2"]:checked');
+            const f2 = document.getElementById('f-l1-q2');
+            if (q2Answer) {
+                if (q2Answer.value === 'tabs') {
+                    score++;
+                    f2.textContent = '✔ Correct!';
+                    f2.className = 'feedback correct';
+                } else {
+                    f2.textContent = '✖ Incorrect. [cite_start]They use glass tabs. [cite: 1499]';
+                    f2.className = 'feedback incorrect';
+                }
+            }
+
+            // Display final score
+            const result = document.getElementById('quiz-result-l1');
+            result.textContent = `You got ${score} out of ${total} correct!`;
+        }
+
+        // --- Lesson 2 Preposition Game ---
+        function findPen(location) {
+            const feedback = document.getElementById('pen-feedback');
+            if (location === 'behind') {
+                feedback.textContent = 'You found it! It was BEHIND the curtains! [cite_start]✔ [cite: 1505]';
+                feedback.style.color = 'green';
+            } else {
+                feedback.textContent = `Nope, not ${location} the... Try again! ✖`;
+                feedback.style.color = 'red';
+            }
+        }
+
+        // --- Lesson 3 Quiz Function ---
+        function checkQuiz3() {
+            let score = 0;
+            const total = 3;
+
+            // Check Question 1
+            const q1Answer = document.querySelector('input[name="l3-q1"]:checked');
+            const f1 = document.getElementById('f-l3-q1');
+            if (q1Answer) {
+                if (q1Answer.value === 'yes') {
+                    score++;
+                    [cite_start]f1.textContent = '✔ Correct! [cite: 1516]';
+                    f1.className = 'feedback correct';
+                } else {
+                    [cite_start]f1.textContent = '✖ Incorrect. [cite: 1516]';
+                    f1.className = 'feedback incorrect';
+                }
+            }
+            
+            // Check Question 2
+            const q2Answer = document.querySelector('input[name="l3-q2"]:checked');
+            const f2 = document.getElementById('f-l3-q2');
+            if (q2Answer) {
+                if (q2Answer.value === 'no') {
+                    score++;
+                    [cite_start]f2.textContent = '✔ Correct! [cite: 1515, 1517]';
+                    f2.className = 'feedback correct';
+                } else {
+                    [cite_start]f2.textContent = '✖ Incorrect. [cite: 1515, 1517]';
+                    f2.className = 'feedback incorrect';
+                }
+            }
+            
+            // Check Question 3
+            const q3Answer = document.querySelector('input[name="l3-q3"]:checked');
+            const f3 = document.getElementById('f-l3-q3');
+            if (q3Answer) {
+                if (q3Answer.value === 'no') {
+                    score++;
+                    [cite_start]f3.textContent = '✔ Correct! [cite: 1515, 1518]';
+                    f3.className = 'feedback correct';
+                } else {
+                    [cite_start]f3.textContent = '✖ Incorrect. [cite: 1515, 1518]';
+                    f3.className = 'feedback incorrect';
+                }
+            }
+
+            // Display final score
+            const result = document.getElementById('quiz-result-l3');
+            result.textContent = `You got ${score} out of ${total} correct!`;
+        }
+        
+        // --- Lesson 4 Solution Game ---
+        function checkSolution(feedbackId, isCorrect) {
+            const feedback = document.getElementById('solution-feedback-' + feedbackId);
+            if (isCorrect) {
+                feedback.textContent = '✔ That\'s a great solution!';
+                feedback.style.color = 'green';
+            } else {
+                feedback.textContent = '✖ That might not help. Try the other one!';
+                feedback.style.color = 'red';
+            }
+        }
+        
+    </script>
+    
+</body>
+</html>
